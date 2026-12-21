@@ -59,20 +59,14 @@ Créer un client depuis Postman : POST http://localhost:8888/SERVICE-CLIENT/api/
 ```
 Réponse attendue : HTTP 201 Created et un identifiant attribué par MySQL.
 Un identifiant inexistant retourne HTTP 404. Le service Voiture retourne client:null si le service Client ne peut pas répondre. Le script `python tests/smoke.py` exécute les tests (il crée un nouveau client fictif à chaque exécution).
+<img width="632" height="597" alt="image" src="https://github.com/user-attachments/assets/fe211ca2-ee0f-44b5-b894-4a97c1875d76" />
+<img width="624" height="570" alt="image" src="https://github.com/user-attachments/assets/5f3a83fa-7a15-4b6b-be1d-3d2e434aa89e" />
+<img width="322" height="244" alt="image" src="https://github.com/user-attachments/assets/69f2beae-5360-4f4d-92f5-7df4f33bb287" />
+<img width="172" height="130" alt="image" src="https://github.com/user-attachments/assets/f08a1887-2b24-4abf-8a6d-084550e422b7" />
+<img width="632" height="86" alt="image" src="https://github.com/user-attachments/assets/42e4da45-1889-44b7-be08-0bf46802ca4b" />
 
-## Corrections par rapport à l'énoncé
 
-- Spring Cloud 2025.0.0 correspond à Spring Boot 3.5.0. La configuration Gateway utilise le préfixe `spring.cloud.gateway.server.webflux` et le starter WebFlux, sans Spring MVC.
-- Les routes dynamiques sont auto-configurées, sans bean manuel redondant. Seules les routes des deux services métier sont publiées.
-- `@EnableDiscoveryClient` est utilisé pour les clients Eureka.
-- Le DTO Client du service Car utilise `@JsonAlias("nom")` pour alimenter son champ `name`. L'âge est un Float dans les deux services.
-- Identifiants et âges sont validés pour la création de clients ; les erreurs 404 sont traitées distinctement.
-- Paramètres configurables : DB_URL, DB_USER, DB_PASSWORD, EUREKA_URL, EUREKA_INSTANCE_IP, CLIENT_SERVICE_URL, LAB_SEED. Par défaut LAB_SEED=true ; pour une base réelle, utiliser LAB_SEED=false. Les jeux de données des deux bases supposent une base vierge et des IDs 1 à 3.
-- Les instances enregistrent par défaut 127.0.0.1, cohérent avec les quatre processus locaux. En déploiement distribué, définir EUREKA_INSTANCE_IP avec l’adresse réellement joignable de chaque instance et EUREKA_URL/CLIENT_SERVICE_URL adaptés.
-- Actuator Gateway en lecture seule. Ces configurations et mots de passe sont destinés à un TP local et non à la production. Ajouter authentification, TLS, autorisations et supervision pour un déploiement réel.
 
-Documentation officielle : https://spring.io/blog/2025/05/29/spring-cloud-2025-0-0-is-abvailable/
 
-## Vérifications réalisées
 
-Les quatre modules ont été construits avec Maven (BUILD SUCCESS), puis les quatre JAR ont été exécutés avec Java 21 et MySQL Community Server 8.4.7. Les 11 validations HTTP fonctionnelles ont réussi. Les fichiers dans resultats/ contiennent les résultats de ces essais et la vérification SQL des deux bases. Les captures PNG ont été réalisées dans Chromium sur le serveur réellement exécuté (les pages ne sont pas des simulations). Les données sont fictives et destinées au TP. La livraison contient les sources; les fichiers JAR peuvent être reconstruits avec Maven selon les commandes ci-dessus.
+
