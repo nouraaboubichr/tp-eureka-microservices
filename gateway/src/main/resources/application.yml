@@ -1,0 +1,42 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: Gateway
+  cloud:
+    discovery:
+      enabled: true
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: false
+              include-expression: "serviceId == 'SERVICE-CLIENT' || serviceId == 'SERVICE-CAR'"
+eureka:
+  instance:
+    prefer-ip-address: true
+    ip-address: "${EUREKA_INSTANCE_IP:127.0.0.1}"
+    instance-id: "${spring.application.name}:${server.port}"
+  client:
+    service-url:
+      defaultZone: "${EUREKA_URL:http://localhost:8761/eureka/}"
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+    initial-instance-info-replication-interval-seconds: 5
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only
+    health:
+      show-details: always
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    reactor.netty.http.client: INFO

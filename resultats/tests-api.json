@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "client": {
+    "id": 1,
+    "nom": "Amine SAFI",
+    "age": 23.0
+  },
+  "cars": [
+    {
+      "id": 1,
+      "brand": "Ford",
+      "model": "2022",
+      "matricule": "12 A 2345",
+      "client": {
+        "id": 1,
+        "name": "Amine SAFI",
+        "age": 23.0
+      }
+    },
+    {
+      "id": 2,
+      "brand": "Peugeot",
+      "model": "208",
+      "matricule": "45 B 6789",
+      "client": {
+        "id": 2,
+        "name": "Amal ALAOUI",
+        "age": 22.0
+      }
+    },
+    {
+      "id": 3,
+      "brand": "Renault",
+      "model": "Clio",
+      "matricule": "78 C 9012",
+      "client": {
+        "id": 3,
+        "name": "Samir RAMI",
+        "age": 22.0
+      }
+    }
+  ],
+  "routes": [
+    {
+      "predicate": "(RouteDefinitionRouteLocator$$Lambda/0x00007f852876e988 && Paths: [/SERVICE-CAR/**], match trailing slash: true)",
+      "metadata": {
+        "management.port": "8082"
+      },
+      "route_id": "ReactiveCompositeDiscoveryClient_SERVICE-CAR",
+      "filters": [
+        "[[RewritePath /SERVICE-CAR/?(?<remaining>.*) = '/${remaining}'], order = 1]"
+      ],
+      "uri": "lb://SERVICE-CAR",
+      "order": 0
+    },
+    {
+      "predicate": "(RouteDefinitionRouteLocator$$Lambda/0x00007f852876e988 && Paths: [/SERVICE-CLIENT/**], match trailing slash: true)",
+      "metadata": {
+        "management.port": "8081"
+      },
+      "route_id": "ReactiveCompositeDiscoveryClient_SERVICE-CLIENT",
+      "filters": [
+        "[[RewritePath /SERVICE-CLIENT/?(?<remaining>.*) = '/${remaining}'], order = 1]"
+      ],
+      "uri": "lb://SERVICE-CLIENT",
+      "order": 0
+    }
+  ],
+  "created": {
+    "id": 4,
+    "nom": "Nadia TEST",
+    "age": 25.0
+  },
+  "checks": [
+    "GET client list",
+    "GET client id",
+    "GET car list + correlated client",
+    "GET car id",
+    "GET car directly",
+    "Eureka dynamic routes",
+    "POST client (201)",
+    "GET created client",
+    "GET missing client (404)",
+    "GET missing car (404)",
+    "POST invalid client (400)"
+  ]
+}
